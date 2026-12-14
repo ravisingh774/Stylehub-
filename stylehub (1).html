@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleHub — Luxury Fashion & Apparel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandPink: '#E91E63',
+            brandPinkDark: '#C2185B',
+            brandDark: '#1A1A2E',
+            brandDarkSoft: '#252542',
+            brandGold: '#D4AF37',
+            brandGoldLight: '#F3E5AB',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: #1A1A2E; background: #FFFFFF; }
+    h1, h2, h3, .font-display { font-family: 'Playfair Display', serif; }
+    .gold-gradient { background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #C5A028 100%); }
+    .pink-gradient { background: linear-gradient(135deg, #E91E63 0%, #C2185B 100%); }
+    .dark-gradient { background: linear-gradient(135deg, #1A1A2E 0%, #2B2B4B 100%); }
+    .fade-in { animation: fadeIn 0.35s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .product-card:hover .product-img { transform: scale(1.06); }
+    .product-img { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .nav-link.active { color: #E91E63; position: relative; }
+    .nav-link.active::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 100%; height: 2px; background: #E91E63; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f8f8fa; }
+    ::-webkit-scrollbar-thumb { background: #d4d4dc; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E91E63; }
+  </style>
+</head>
+<body class="bg-white text-brandDark antialiased selection:bg-brandPink selection:text-white">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-brandDark text-white text-xs py-2 px-4 text-center tracking-wide border-b border-brandGold/30">
+    <span class="text-brandGold font-semibold">SEASONAL LUXURY SALE:</span>
+    Use code <span class="font-bold text-brandPink bg-white/10 px-1.5 py-0.5 rounded mx-1">STYLE20</span> for 20% OFF or
+    <span class="font-bold text-brandGold bg-white/10 px-1.5 py-0.5 rounded mx-1">GOLD10</span> for 10% OFF · Free Express Shipping on orders above ₹2,999
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3.5">
+        <!-- Brand Logo -->
+        <button onclick="navigate('home')" class="flex items-center gap-2.5 group text-left">
+          <div class="w-10 h-10 rounded-full bg-brandDark flex items-center justify-center border-2 border-brandGold shadow-md group-hover:scale-105 transition">
+            <span class="text-brandGold font-serif font-bold text-lg">S</span>
+          </div>
+          <div>
+            <span class="font-serif text-2xl font-bold tracking-tight text-brandDark">STYLE<span class="text-brandPink">HUB</span></span>
+            <p class="text-[10px] uppercase tracking-[0.22em] text-brandGold font-semibold -mt-1">Luxury Apparel</p>
+          </div>
+        </button>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-700">
+          <button onclick="navigate('home')" id="nav-home" class="nav-link hover:text-brandPink transition">Home</button>
+          <button onclick="openCategory('Men')" id="nav-men" class="nav-link hover:text-brandPink transition">Men</button>
+          <button onclick="openCategory('Women')" id="nav-women" class="nav-link hover:text-brandPink transition">Women</button>
+          <button onclick="openCategory('Kids')" id="nav-kids" class="nav-link hover:text-brandPink transition">Kids</button>
+          <button onclick="openCategory('All')" id="nav-shop" class="nav-link hover:text-brandPink transition">Shop All</button>
+          <button onclick="navigate('about')" id="nav-about" class="nav-link hover:text-brandPink transition">About Us</button>
+          <button onclick="navigate('contact')" id="nav-contact" class="nav-link hover:text-brandPink transition">Contact</button>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <button onclick="navigate('account', 'wishlist')" title="Wishlist" class="relative p-2 rounded-full hover:bg-pink-50 text-brandDark hover:text-brandPink transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+            <span id="wishlist-badge" class="hidden absolute -top-0.5 -right-0.5 bg-brandGold text-brandDark text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+          </button>
+
+          <button onclick="navigate('cart')" title="Shopping Cart" class="relative p-2 rounded-full hover:bg-pink-50 text-brandDark hover:text-brandPink transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/></svg>
+            <span id="cart-badge" class="hidden absolute -top-0.5 -right-0.5 bg-brandPink text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+          </button>
+
+          <button id="auth-nav-btn" onclick="handleAccountClick()" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-brandDark text-white text-xs sm:text-sm font-medium hover:bg-brandPink transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+            <span id="auth-nav-label">Sign In</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-brandDark hover:bg-gray-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-2 shadow-lg">
+      <button onclick="navigate('home'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-pink-50 font-medium">Home</button>
+      <button onclick="openCategory('Men'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-pink-50 font-medium">Men's Collection</button>
+      <button onclick="openCategory('Women'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-pink-50 font-medium">Women's Collection</button>
+      <button onclick="openCategory('Kids'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-pink-50 font-medium">Kids Collection</button>
+      <button onclick="openCategory('All'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-pink-50 font-medium">Shop All</button>
+      <button onclick="navigate('about'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-pink-50 font-medium">About Us</button>
+      <button onclick="navigate('contact'); toggleMobileMenu()" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-pink-50 font-medium">Contact Us</button>
+    </div>
+  </header>
+
+  <!-- Main Dynamic App Container -->
+  <main id="app-root" class="min-h-[75vh]"></main>
+
+  <!-- Footer -->
+  <footer class="bg-brandDark text-gray-300 pt-16 pb-8 mt-16 border-t-4 border-brandGold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-full bg-white/10 border border-brandGold flex items-center justify-center">
+              <span class="text-brandGold font-serif font-bold text-lg">S</span>
+            </div>
+            <span class="font-serif text-2xl font-bold text-white">STYLE<span class="text-brandPink">HUB</span></span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed mb-4">
+            Curated luxury fashion and contemporary apparel for men, women, and kids. Crafted with timeless silhouettes, ethical fabrics, and modern elegance.
+          </p>
+          <div class="flex gap-3">
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-brandGold">100% Authentic</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-brandPink">Free Returns</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-white text-lg font-semibold mb-4">Collections</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="openCategory('Men')" class="hover:text-brandPink transition">Men's Collection</button></li>
+            <li><button onclick="openCategory('Women')" class="hover:text-brandPink transition">Women's Collection</button></li>
+            <li><button onclick="openCategory('Kids')" class="hover:text-brandPink transition">Kids Collection</button></li>
+            <li><button onclick="openCategory('All')" class="hover:text-brandPink transition">New Arrivals</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-white text-lg font-semibold mb-4">Customer Care</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="navigate('account')" class="hover:text-brandPink transition">My Account & Orders</button></li>
+            <li><button onclick="navigate('cart')" class="hover:text-brandPink transition">Shopping Bag</button></li>
+            <li><button onclick="navigate('about')" class="hover:text-brandPink transition">Brand Story & Sustainability</button></li>
+            <li><button onclick="navigate('contact')" class="hover:text-brandPink transition">Store Locator & Contact</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-white text-lg font-semibold mb-4">Exclusive Offers</h4>
+          <p class="text-sm text-gray-400 mb-3">Subscribe for runway previews and private sale invitations.</p>
+          <form onsubmit="subscribeNewsletter(event)" class="flex gap-2">
+            <input id="newsletter-email" type="email" required placeholder="Your email address" class="w-full px-3.5 py-2.5 rounded-lg bg-white/10 border border-white/15 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-brandPink" />
+            <button type="submit" class="px-4 py-2.5 rounded-lg bg-brandPink hover:bg-brandPinkDark text-white text-sm font-semibold transition">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <p>© 2026 StyleHub Fashion & Apparel. All rights reserved.</p>
+        <p class="text-center md:text-right">
+          <span class="text-brandGold font-semibold">Data Alcott Systems</span> · Free Web Development Internship Online ·
+          <span class="text-white">Task ID: WD-EC-002</span> (www.dataalcott.com)
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal (Login / Register) -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-brandDark/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative fade-in border border-gray-100">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-gray-400 hover:text-brandDark p-1">✕</button>
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-brandGold">StyleHub Member Access</span>
+        <h3 id="auth-modal-title" class="font-serif text-2xl font-bold text-brandDark mt-1">Welcome Back</h3>
+      </div>
+
+      <div class="flex bg-gray-100 rounded-xl p-1 mb-6">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 text-sm font-semibold rounded-lg bg-white text-brandDark shadow-sm transition">Login</button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 text-sm font-semibold rounded-lg text-gray-500 hover:text-brandDark transition">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Email Address</label>
+          <input id="login-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-brandPink text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Password</label>
+          <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-brandPink text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brandPink hover:bg-brandPinkDark text-white font-semibold text-sm shadow-md transition">Sign In</button>
+        <button type="button" onclick="demoLogin()" class="w-full py-2.5 rounded-xl bg-brandDark hover:bg-brandDarkSoft text-brandGold font-semibold text-sm border border-brandGold/40 transition">
+          ⚡ One-Click Demo Login
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Full Name</label>
+          <input id="reg-name" type="text" required placeholder="Aarav Sharma" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-brandPink text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Email Address</label>
+          <input id="reg-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-brandPink text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Password</label>
+          <input id="reg-password" type="password" required minlength="6" placeholder="Create password (min 6 chars)" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-brandPink text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brandPink hover:bg-brandPinkDark text-white font-semibold text-sm shadow-md transition">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
+
+  <script>
+    // =========================================================
+    // 1. CATALOG DATA (20 Curated Products across all 15 Subcategories)
+    // =========================================================
+    const SUBCATEGORIES = {
+      Men: ['Shirts & T-Shirts', 'Jeans & Trousers', 'Suits & Blazers', 'Footwear', 'Accessories'],
+      Women: ['Dresses & Gowns', 'Tops & Blouses', 'Jeans & Skirts', 'Footwear', 'Accessories'],
+      Kids: ['Boys Clothing', 'Girls Clothing', 'Infant Wear', 'Kids Footwear', 'Kids Accessories']
+    };
+
+    const PRODUCTS = [
+      // MEN (7 items across all 5 subcategories)
+      {
+        id: 1, name: 'Milano Slim-Fit Oxford Shirt', category: 'Men', subcategory: 'Shirts & T-Shirts',
+        brand: 'Aurelia Homme', price: 2499, originalPrice: 3499, rating: 4.8, reviews: 142, featured: true,
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'], colors: ['White', 'Navy', 'Blush'],
+        image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Tailored from 100% Egyptian Giza cotton with mother-of-pearl buttons and a crisp structured collar for effortless boardroom-to-evening elegance.'
+      },
+      {
+        id: 2, name: 'Signature Supima Crewneck Tee', category: 'Men', subcategory: 'Shirts & T-Shirts',
+        brand: 'Veloce', price: 1299, originalPrice: 1799, rating: 4.6, reviews: 98, featured: false,
+        sizes: ['S', 'M', 'L', 'XL'], colors: ['Black', 'White', 'Olive'],
+        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80'],
+        description: 'Ultra-soft heavyweight Supima cotton t-shirt with refined rib-knit collar and tailored athletic drape.'
+      },
+      {
+        id: 3, name: 'Selvedge Tapered Indigo Denim', category: 'Men', subcategory: 'Jeans & Trousers',
+        brand: 'Kuro Denim', price: 3299, originalPrice: 4499, rating: 4.7, reviews: 116, featured: true,
+        sizes: ['M', 'L', 'XL', 'XXL'], colors: ['Indigo', 'Charcoal'],
+        image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80'],
+        description: 'Crafted from Japanese stretch selvedge denim for unmatched durability, comfort, and a clean modern taper.'
+      },
+      {
+        id: 4, name: 'Midnight Velvet Tuxedo Blazer', category: 'Men', subcategory: 'Suits & Blazers',
+        brand: 'Aurelia Homme', price: 8999, originalPrice: 11999, rating: 4.9, reviews: 84, featured: true,
+        sizes: ['M', 'L', 'XL'], colors: ['Midnight', 'Burgundy', 'Black'],
+        image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80'],
+        description: 'Satin peak lapels and structured Italian tailoring elevate this midnight-toned blazer for black-tie evenings.'
+      },
+      {
+        id: 5, name: 'Handcrafted Leather Chelsea Boots', category: 'Men', subcategory: 'Footwear',
+        brand: 'Verona Craft', price: 5499, originalPrice: 6999, rating: 4.8, reviews: 73, featured: false,
+        sizes: ['7', '8', '9', '10', '11'], colors: ['Cognac', 'Black'],
+        image: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=80'],
+        description: 'Full-grain calfskin Chelsea boots with Goodyear welted soles and cushioned leather insoles.'
+      },
+      {
+        id: 6, name: 'Chronograph Gold-Tone Watch', category: 'Men', subcategory: 'Accessories',
+        brand: 'LuxeHorology', price: 6999, originalPrice: 8999, rating: 4.9, reviews: 165, featured: true,
+        sizes: ['One Size'], colors: ['Gold', 'Silver'],
+        image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80'],
+        description: 'Sapphire crystal glass, brushed stainless steel case, and champagne gold accents with Japanese quartz precision.'
+      },
+      {
+        id: 7, name: 'Pleated Tailored Linen Trousers', category: 'Men', subcategory: 'Jeans & Trousers',
+        brand: 'Veloce', price: 2899, originalPrice: 3799, rating: 4.6, reviews: 51, featured: false,
+        sizes: ['S', 'M', 'L', 'XL'], colors: ['Beige', 'Navy', 'Black'],
+        image: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80'],
+        description: 'Breathable Belgian linen blend trousers featuring relaxed pleats and tailored waist adjusters.'
+      },
+
+      // WOMEN (7 items across all 5 subcategories)
+      {
+        id: 8, name: 'Rosewood Silk Evening Gown', category: 'Women', subcategory: 'Dresses & Gowns',
+        brand: 'Maison Lumière', price: 7999, originalPrice: 10999, rating: 4.9, reviews: 204, featured: true,
+        sizes: ['XS', 'S', 'M', 'L', 'XL'], colors: ['Rose Pink', 'Champagne', 'Black'],
+        image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Fluid mulberry silk gown with bias-cut silhouette, delicate waist draping, and a luminous satin sheen.'
+      },
+      {
+        id: 9, name: 'Ivory Organza Puff-Sleeve Blouse', category: 'Women', subcategory: 'Tops & Blouses',
+        brand: 'Élan Atelier', price: 2599, originalPrice: 3399, rating: 4.7, reviews: 112, featured: true,
+        sizes: ['XS', 'S', 'M', 'L'], colors: ['Ivory', 'Blush Pink', 'Black'],
+        image: 'https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=800&q=80'],
+        description: 'Romantic sheer organza sleeves paired with a lined crepe bodice and pearl cuff closures.'
+      },
+      {
+        id: 10, name: 'High-Waist Satin Midi Skirt', category: 'Women', subcategory: 'Jeans & Skirts',
+        brand: 'Maison Lumière', price: 2999, originalPrice: 3999, rating: 4.8, reviews: 89, featured: false,
+        sizes: ['XS', 'S', 'M', 'L'], colors: ['Gold', 'Pink', 'Emerald'],
+        image: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=800&q=80'],
+        description: 'Effortless bias-cut satin midi skirt with concealed side zipper and graceful movement.'
+      },
+      {
+        id: 11, name: 'Crystal-Embellished Stiletto Heels', category: 'Women', subcategory: 'Footwear',
+        brand: 'Verona Craft', price: 4799, originalPrice: 6299, rating: 4.9, reviews: 134, featured: true,
+        sizes: ['5', '6', '7', '8', '9'], colors: ['Rose Gold', 'Silver', 'Black'],
+        image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80'],
+        description: 'Sculpted 90mm heels finished with delicate crystal ankle straps and memory-foam arch support.'
+      },
+      {
+        id: 12, name: 'Quilted Leather Chain Crossbody', category: 'Women', subcategory: 'Accessories',
+        brand: 'Élan Atelier', price: 5999, originalPrice: 7499, rating: 4.9, reviews: 178, featured: true,
+        sizes: ['One Size'], colors: ['Pink', 'Black', 'White'],
+        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80'],
+        description: 'Diamond-quilted Nappa leather handbag with gold-plated chain strap and suede-lined interior.'
+      },
+      {
+        id: 13, name: 'Floral Chiffon Wrap Midi Dress', category: 'Women', subcategory: 'Dresses & Gowns',
+        brand: 'Élan Atelier', price: 3899, originalPrice: 4999, rating: 4.7, reviews: 95, featured: false,
+        sizes: ['XS', 'S', 'M', 'L', 'XL'], colors: ['Pink Floral', 'Lavender'],
+        image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80'],
+        description: 'Airy chiffon wrap dress with ruffled hem and flattering waist tie for daytime garden gatherings.'
+      },
+      {
+        id: 14, name: 'Sculpted High-Rise Wide Jeans', category: 'Women', subcategory: 'Jeans & Skirts',
+        brand: 'Kuro Denim', price: 3199, originalPrice: 4299, rating: 4.6, reviews: 67, featured: false,
+        sizes: ['XS', 'S', 'M', 'L'], colors: ['Light Blue', 'White'],
+        image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80'],
+        description: 'Vintage-washed organic cotton denim designed with a flattering high waist and elongated wide leg.'
+      },
+
+      // KIDS (6 items across all 5 subcategories)
+      {
+        id: 15, name: 'Junior Heritage Linen Shirt Set', category: 'Kids', subcategory: 'Boys Clothing',
+        brand: 'Petit Royale', price: 1899, originalPrice: 2499, rating: 4.8, reviews: 64, featured: true,
+        sizes: ['4-5Y', '6-7Y', '8-9Y', '10-11Y'], colors: ['Sky Blue', 'White'],
+        image: 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80'],
+        description: 'Soft breathable cotton-linen shirt paired with tailored chino shorts for festive occasions and weekend outings.'
+      },
+      {
+        id: 16, name: 'Princess Tulle Embroidered Dress', category: 'Kids', subcategory: 'Girls Clothing',
+        brand: 'Petit Royale', price: 2299, originalPrice: 2999, rating: 4.9, reviews: 91, featured: true,
+        sizes: ['4-5Y', '6-7Y', '8-9Y', '10-11Y'], colors: ['Blush Pink', 'Gold'],
+        image: 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=800&q=80'],
+        description: 'Multi-layered soft tulle party dress lined with 100% organic cotton for itch-free all-day comfort.'
+      },
+      {
+        id: 17, name: 'Organic Cotton Cloud Romper', category: 'Kids', subcategory: 'Infant Wear',
+        brand: 'Little Loom', price: 1199, originalPrice: 1599, rating: 4.9, reviews: 78, featured: false,
+        sizes: ['0-6M', '6-12M', '12-18M'], colors: ['Cream', 'Pastel Pink', 'Mint'],
+        image: 'https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=800&q=80'],
+        description: 'GOTS-certified organic combed cotton infant romper with nickel-free snaps for gentle changing.'
+      },
+      {
+        id: 18, name: 'Starlight Cushioned Sneakers', category: 'Kids', subcategory: 'Kids Footwear',
+        brand: 'Petit Royale', price: 1699, originalPrice: 2199, rating: 4.7, reviews: 53, featured: false,
+        sizes: ['UK 1', 'UK 2', 'UK 3', 'UK 4'], colors: ['White/Pink', 'Navy/Gold'],
+        image: 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=800&q=80'],
+        description: 'Lightweight anti-slip sneakers with breathable mesh uppers and easy hook-and-loop straps.'
+      },
+      {
+        id: 19, name: 'Mini Pastel Backpack & Cap Set', category: 'Kids', subcategory: 'Kids Accessories',
+        brand: 'Little Loom', price: 1399, originalPrice: 1899, rating: 4.8, reviews: 42, featured: false,
+        sizes: ['One Size'], colors: ['Pink', 'Sky Blue'],
+        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80'],
+        description: 'Water-resistant mini backpack with padded shoulder straps paired with a matching embroidered cotton cap.'
+      },
+      {
+        id: 20, name: 'Boys Quilted Bomber Jacket', category: 'Kids', subcategory: 'Boys Clothing',
+        brand: 'Petit Royale', price: 2499, originalPrice: 3199, rating: 4.8, reviews: 49, featured: false,
+        sizes: ['4-5Y', '6-7Y', '8-9Y', '10-11Y'], colors: ['Navy', 'Olive'],
+        image: 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=800&q=80',
+        gallery: ['https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=800&q=80'],
+        description: 'Cozy quilted bomber jacket with rib-knit trim and soft fleece lining for breezy evenings.'
+      }
+    ];
+
+    const COUPONS = {
+      'STYLE20': { percent: 20, label: '20% Seasonal Luxury Discount' },
+      'GOLD10': { percent: 10, label: '10% Gold Member Discount' }
+    };
+
+    // =========================================================
+    // 2. APPLICATION STATE WITH LOCALSTORAGE PERSISTENCE
+    // =========================================================
+    const defaultState = {
+      view: 'home',
+      accountTab: 'profile',
+      selectedProductId: 8,
+      filters: {
+        category: 'All',
+        subcategory: 'All',
+        size: 'All',
+        color: 'All',
+        brand: 'All',
+        maxPrice: 12000,
+        search: '',
+        sort: 'featured'
+      },
+      cart: [],
+      wishlist: [8, 12],
+      appliedCoupon: null,
+      user: null,
+      orders: [
+        {
+          id: 'SH-2026-8419',
+          date: '04 Dec 2026',
+          status: 'Delivered',
+          total: 8598,
+          payment: 'UPI / Instant Pay',
+          items: [
+            { name: 'Rosewood Silk Evening Gown', size: 'M', color: 'Rose Pink', qty: 1, price: 7999 }
+          ]
+        }
+      ],
+      addresses: [
+        { id: 1, label: 'Home', name: 'Ananya Verma', line: '42 Cathedral Road, Gopalapuram', city: 'Chennai, TN 600086', phone: '+91 98401 22345' },
+        { id: 2, label: 'Studio', name: 'Ananya Verma', line: '18 Anna Salai, Nungambakkam', city: 'Chennai, TN 600034', phone: '+91 98401 22345' }
+      ],
+      sizePrefs: { tops: 'M', bottoms: '30', footwear: 'UK 7', fit: 'Tailored Slim' }
+    };
+
+    let state = loadState();
+    let detailSelection = { size: null, color: null, imgIdx: 0 };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('stylehub_state_v2');
+        if (saved) return { ...defaultState, ...JSON.parse(saved) };
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('stylehub_state_v2', JSON.stringify(state));
+      } catch (e) {}
+      updateHeaderBadges();
+    }
+
+    // =========================================================
+    // 3. HELPERS & NOTIFICATIONS
+    // =========================================================
+    const fmt = (n) => '₹' + Number(n).toLocaleString('en-IN');
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-brandDark border border-brandGold' : 'bg-brandDark border-l-4 border-brandPink';
+      el.className = `${bg} text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2.5 fade-in max-w-xs`;
+      el.innerHTML = `<span>${type === 'error' ? '⚠️' : '✨'}</span><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, 2800);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function updateHeaderBadges() {
+      const cartCount = state.cart.reduce((s, i) => s + i.qty, 0);
+      const cartBadge = document.getElementById('cart-badge');
+      cartBadge.textContent = cartCount;
+      cartBadge.classList.toggle('hidden', cartCount === 0);
+
+      const wishBadge = document.getElementById('wishlist-badge');
+      wishBadge.textContent = state.wishlist.length;
+      wishBadge.classList.toggle('hidden', state.wishlist.length === 0);
+
+      const authLabel = document.getElementById('auth-nav-label');
+      authLabel.textContent = state.user ? state.user.name.split(' ')[0] : 'Sign In';
+
+      document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+      if (state.view === 'home') document.getElementById('nav-home')?.classList.add('active');
+      else if (state.view === 'about') document.getElementById('nav-about')?.classList.add('active');
+      else if (state.view === 'contact') document.getElementById('nav-contact')?.classList.add('active');
+      else if (state.view === 'shop') {
+        const cat = state.filters.category;
+        if (cat === 'Men') document.getElementById('nav-men')?.classList.add('active');
+        else if (cat === 'Women') document.getElementById('nav-women')?.classList.add('active');
+        else if (cat === 'Kids') document.getElementById('nav-kids')?.classList.add('active');
+        else document.getElementById('nav-shop')?.classList.add('active');
+      }
+    }
+
+    // =========================================================
+    // 4. NAVIGATION & ROUTING
+    // =========================================================
+    function navigate(view, sub = null) {
+      state.view = view;
+      if (view === 'account' && sub) state.accountTab = sub;
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCategory(category, subcategory = 'All') {
+      state.filters.category = category;
+      state.filters.subcategory = subcategory;
+      state.view = 'shop';
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openProduct(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      state.selectedProductId = id;
+      detailSelection = { size: p.sizes[0], color: p.colors[0], imgIdx: 0 };
+      navigate('product');
+    }
+
+    // =========================================================
+    // 5. CART, WISHLIST & AUTH ACTIONS
+    // =========================================================
+    function addToCart(productId, size = null, color = null) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const chosenSize = size || p.sizes[0];
+      const chosenColor = color || p.colors[0];
+      const existing = state.cart.find(i => i.id === productId && i.size === chosenSize && i.color === chosenColor);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id: p.id, name: p.name, price: p.price, image: p.image, brand: p.brand, size: chosenSize, color: chosenColor, qty: 1 });
+      saveState();
+      showToast(`Added "${p.name}" (${chosenSize}, ${chosenColor}) to bag`);
+    }
+
+    function updateQty(index, delta) {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) state.cart.splice(index, 1);
+      saveState();
+      render();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      saveState();
+      render();
+      showToast('Item removed from bag', 'info');
+    }
+
+    function toggleWishlist(productId, ev) {
+      if (ev) ev.stopPropagation();
+      const idx = state.wishlist.indexOf(productId);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+        showToast('Removed from wishlist', 'info');
+      } else {
+        state.wishlist.push(productId);
+        showToast('Saved to wishlist');
+      }
+      saveState();
+      render();
+    }
+
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const shipping = subtotal === 0 || subtotal >= 2999 ? 0 : 199;
+      const discount = state.appliedCoupon ? Math.round(subtotal * (COUPONS[state.appliedCoupon].percent / 100)) : 0;
+      const tax = Math.round((subtotal - discount) * 0.05);
+      const total = Math.max(0, subtotal - discount + shipping + tax);
+      return { subtotal, shipping, discount, tax, total };
+    }
+
+    function applyCouponCode() {
+      const input = document.getElementById('coupon-input');
+      const code = (input?.value || '').trim().toUpperCase();
+      if (COUPONS[code]) {
+        state.appliedCoupon = code;
+        saveState();
+        render();
+        showToast(`Coupon ${code} applied (${COUPONS[code].percent}% OFF)!`);
+      } else {
+        showToast('Invalid code. Try STYLE20 or GOLD10', 'error');
+      }
+    }
+
+    function removeCoupon() {
+      state.appliedCoupon = null;
+      saveState();
+      render();
+    }
+
+    function placeOrder(e) {
+      e.preventDefault();
+      if (state.cart.length === 0) return showToast('Your cart is empty', 'error');
+      const name = document.getElementById('chk-name').value.trim();
+      const address = document.getElementById('chk-address').value.trim();
+      const city = document.getElementById('chk-city').value.trim();
+      const payment = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'Credit / Debit Card';
+      const totals = getCartTotals();
+
+      const newOrder = {
+        id: 'SH-2026-' + Math.floor(1000 + Math.random() * 9000),
+        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+        status: 'Confirmed · Preparing Dispatch',
+        total: totals.total,
+        payment,
+        shippingTo: `${name}, ${address}, ${city}`,
+        items: state.cart.map(i => ({ name: i.name, size: i.size, color: i.color, qty: i.qty, price: i.price }))
+      };
+
+      state.orders.unshift(newOrder);
+      state.cart = [];
+      state.appliedCoupon = null;
+      if (!state.user) {
+        state.user = { name, email: document.getElementById('chk-email').value.trim(), memberSince: 'Dec 2026', tier: 'Gold Member' };
+      }
+      saveState();
+      showToast(`Order ${newOrder.id} placed successfully!`);
+      navigate('account', 'orders');
+    }
+
+    // Auth Modal Controls
+    function handleAccountClick() {
+      if (state.user) navigate('account', 'profile');
+      else openAuthModal('login');
+    }
+
+    function openAuthModal(tab = 'login') {
+      document.getElementById('auth-modal').classList.remove('hidden');
+      switchAuthTab(tab);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+      document.getElementById('register-form').classList.toggle('hidden', isLogin);
+      document.getElementById('auth-modal-title').textContent = isLogin ? 'Welcome Back' : 'Join StyleHub Luxury';
+      document.getElementById('tab-login').className = isLogin
+        ? 'flex-1 py-2 text-sm font-semibold rounded-lg bg-white text-brandDark shadow-sm transition'
+        : 'flex-1 py-2 text-sm font-semibold rounded-lg text-gray-500 hover:text-brandDark transition';
+      document.getElementById('tab-register').className = !isLogin
+        ? 'flex-1 py-2 text-sm font-semibold rounded-lg bg-white text-brandDark shadow-sm transition'
+        : 'flex-1 py-2 text-sm font-semibold rounded-lg text-gray-500 hover:text-brandDark transition';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      state.user = { name: email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), email, memberSince: 'Dec 2026', tier: 'Gold Member' };
+      saveState();
+      closeAuthModal();
+      showToast(`Signed in as ${state.user.name}`);
+      render();
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      state.user = { name, email, memberSince: 'Dec 2026', tier: 'Welcome Tier' };
+      saveState();
+      closeAuthModal();
+      showToast(`Welcome to StyleHub, ${name}!`);
+      navigate('account', 'profile');
+    }
+
+    function demoLogin() {
+      state.user = { name: 'Ananya Verma', email: 'ananya.verma@stylehub.in', memberSince: 'Jan 2025', tier: 'Gold VIP Member' };
+      saveState();
+      closeAuthModal();
+      showToast('Signed in with Demo VIP Account');
+      navigate('account', 'profile');
+    }
+
+    function logoutUser() {
+      state.user = null;
+      saveState();
+      showToast('Signed out successfully', 'info');
+      navigate('home');
+    }
+
+    function subscribeNewsletter(e) {
+      e.preventDefault();
+      document.getElementById('newsletter-email').value = '';
+      showToast('Welcome to the StyleHub Insider List!');
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Message received! Our stylist team will reply within 24 hours.');
+    }
+
+    function saveSizePreferences(e) {
+      e.preventDefault();
+      state.sizePrefs = {
+        tops: document.getElementById('pref-tops').value,
+        bottoms: document.getElementById('pref-bottoms').value,
+        footwear: document.getElementById('pref-footwear').value,
+        fit: document.getElementById('pref-fit').value
+      };
+      saveState();
+      showToast('Size preferences saved!');
+    }
+
+    function addNewAddress(e) {
+      e.preventDefault();
+      state.addresses.push({
+        id: Date.now(),
+        label: document.getElementById('addr-label').value.trim(),
+        name: document.getElementById('addr-name').value.trim(),
+        line: document.getElementById('addr-line').value.trim(),
+        city: document.getElementById('addr-city').value.trim(),
+        phone: document.getElementById('addr-phone').value.trim()
+      });
+      saveState();
+      render();
+      showToast('New shipping address added');
+    }
+
+    // =========================================================
+    // 6. REUSABLE PRODUCT CARD COMPONENT
+    // =========================================================
+    function productCardHTML(p) {
+      const isWished = state.wishlist.includes(p.id);
+      const discountPct = Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100);
+      return `
+        <div class="product-card group bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
+          <div class="relative aspect-[3/4] overflow-hidden bg-gray-100 cursor-pointer" onclick="openProduct(${p.id})">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" class="product-img w-full h-full object-cover" />
+            <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-brandDark/85 text-brandGold text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">${p.category}</span>
+              ${discountPct > 0 ? `<span class="px-2.5 py-1 rounded-full bg-brandPink text-white text-[10px] font-bold">-${discountPct}%</span>` : ''}
+            </div>
+            <button onclick="toggleWishlist(${p.id}, event)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow flex items-center justify-center transition ${isWished ? 'text-brandPink' : 'text-gray-500 hover:text-brandPink'}" title="Toggle Wishlist">
+              <svg class="w-4 h-4" fill="${isWished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+            </button>
+            <div class="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition duration-300">
+              <button onclick="event.stopPropagation(); addToCart(${p.id})" class="w-full py-2.5 rounded-xl bg-brandDark/95 hover:bg-brandPink text-white text-xs font-semibold tracking-wide shadow-lg transition">
+                + Quick Add to Bag
+              </button>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[11px] text-gray-400 mb-1">
+                <span class="uppercase tracking-wider font-semibold text-brandGold">${p.brand}</span>
+                <span class="text-amber-500 font-semibold">★ ${p.rating}</span>
+              </div>
+              <h3 onclick="openProduct(${p.id})" class="font-semibold text-brandDark text-sm sm:text-base hover:text-brandPink cursor-pointer line-clamp-1">${p.name}</h3>
+              <p class="text-xs text-gray-400 mt-0.5">${p.subcategory}</p>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-base font-bold text-brandDark">${fmt(p.price)}</span>
+              <span class="text-xs text-gray-400 line-through">${fmt(p.originalPrice)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 7. VIEW RENDERERS (ALL 9 PAGES)
+    // =========================================================
+    function renderHome() {
+      const featured = PRODUCTS.filter(p => p.featured).slice(0, 8);
+      return `
+        <div class="fade-in">
+          <!-- Hero Section -->
+          <section class="relative bg-brandDark text-white overflow-hidden">
+            <div class="absolute inset-0">
+              <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85" alt="Luxury Fashion Hero" class="w-full h-full object-cover opacity-35" />
+              <div class="absolute inset-0 bg-gradient-to-r from-brandDark via-brandDark/80 to-transparent"></div>
+            </div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+              <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-brandGold/40 text-brandGold text-xs font-semibold uppercase tracking-widest mb-6">
+                  ✦ Autumn / Winter Runway 2026
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                  Elevate Your Everyday <span class="text-brandPink italic">Signature Style</span>
+                </h1>
+                <p class="text-gray-300 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+                  Discover timeless silhouettes, couture-inspired craftsmanship, and curated luxury apparel for men, women, and kids.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                  <button onclick="openCategory('All')" class="px-7 py-3.5 rounded-full bg-brandPink hover:bg-brandPinkDark text-white font-semibold text-sm shadow-lg shadow-pink-600/30 transition">
+                    Explore Collection →
+                  </button>
+                  <button onclick="openCategory('Women', 'Dresses & Gowns')" class="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-brandGold/50 font-semibold text-sm backdrop-blur-sm transition">
+                    Shop Evening Gowns
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Category Showcase (Men, Women, Kids) -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center mb-12">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-brandGold">Curated Departments</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brandDark mt-2">Shop By Collection</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+              <!-- Men -->
+              <div onclick="openCategory('Men')" class="group relative h-96 rounded-3xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition">
+                <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=900&q=80" alt="Men's Collection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-brandDark/90 via-brandDark/30 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6 text-white">
+                  <span class="text-xs uppercase tracking-widest text-brandGold font-semibold">5 Categories</span>
+                  <h3 class="font-serif text-2xl font-bold mt-1">Men's Collection</h3>
+                  <p class="text-xs text-gray-300 mt-1">Shirts · Suits & Blazers · Footwear · Accessories</p>
+                </div>
+              </div>
+
+              <!-- Women -->
+              <div onclick="openCategory('Women')" class="group relative h-96 rounded-3xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition">
+                <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80" alt="Women's Collection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-brandDark/90 via-brandDark/30 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6 text-white">
+                  <span class="text-xs uppercase tracking-widest text-brandPink font-semibold">5 Categories</span>
+                  <h3 class="font-serif text-2xl font-bold mt-1">Women's Collection</h3>
+                  <p class="text-xs text-gray-300 mt-1">Dresses & Gowns · Tops · Skirts · Heels · Bags</p>
+                </div>
+              </div>
+
+              <!-- Kids -->
+              <div onclick="openCategory('Kids')" class="group relative h-96 rounded-3xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition">
+                <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=900&q=80" alt="Kids Collection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-brandDark/90 via-brandDark/30 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6 text-white">
+                  <span class="text-xs uppercase tracking-widest text-brandGold font-semibold">5 Categories</span>
+                  <h3 class="font-serif text-2xl font-bold mt-1">Kids Collection</h3>
+                  <p class="text-xs text-gray-300 mt-1">Boys · Girls · Infant Wear · Footwear · Accessories</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Featured Collections -->
+          <section class="bg-gray-50/70 py-16 border-y border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-[0.2em] text-brandPink">Editor's Pick</span>
+                  <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brandDark mt-1">Featured Collections</h2>
+                </div>
+                <button onclick="openCategory('All')" class="text-sm font-semibold text-brandPink hover:text-brandDark transition">View All 20 Products →</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${featured.map(productCardHTML).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Seasonal Offers Banner -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div class="dark-gradient rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden border border-brandGold/30 shadow-xl">
+              <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                <div>
+                  <span class="px-3 py-1 rounded-full bg-brandGold/20 text-brandGold text-xs font-bold uppercase tracking-widest">Limited-Time Seasonal Offer</span>
+                  <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-3">Flat 20% Off Luxury Festive Edit</h2>
+                  <p class="text-gray-300 mt-2 max-w-xl text-sm sm:text-base">Apply promo code <strong class="text-brandPink">STYLE20</strong> at checkout to unlock instant savings across Men's, Women's, and Kids' designer collections.</p>
+                </div>
+                <button onclick="openCategory('All')" class="px-8 py-4 rounded-full bg-brandPink hover:bg-brandPinkDark text-white font-semibold text-sm shadow-lg transition shrink-0">
+                  Shop The Sale
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderShop() {
+      const f = state.filters;
+      const brands = ['All', ...new Set(PRODUCTS.map(p => p.brand))];
+      const allSizes = ['All', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'One Size'];
+      const subcats = f.category === 'All'
+        ? ['All', ...SUBCATEGORIES.Men, ...SUBCATEGORIES.Women, ...SUBCATEGORIES.Kids]
+        : ['All', ...SUBCATEGORIES[f.category]];
+
+      let list = PRODUCTS.filter(p => {
+        if (f.category !== 'All' && p.category !== f.category) return false;
+        if (f.subcategory !== 'All' && p.subcategory !== f.subcategory) return false;
+        if (f.brand !== 'All' && p.brand !== f.brand) return false;
+        if (f.size !== 'All' && !p.sizes.includes(f.size)) return false;
+        if (f.color !== 'All' && !p.colors.some(c => c.toLowerCase().includes(f.color.toLowerCase()))) return false;
+        if (p.price > f.maxPrice) return false;
+        if (f.search && !(p.name.toLowerCase().includes(f.search.toLowerCase()) || p.brand.toLowerCase().includes(f.search.toLowerCase()) || p.subcategory.toLowerCase().includes(f.search.toLowerCase()))) return false;
+        return true;
+      });
+
+      if (f.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (f.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (f.sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-gray-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-brandGold">StyleHub Boutique</span>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-brandDark mt-1">
+                ${f.category === 'All' ? 'All Collections' : f.category + "'s Collection"}
+              </h1>
+              <p class="text-sm text-gray-500 mt-1">Showing ${list.length} curated pieces</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <input type="text" value="${f.search}" oninput="updateFilter('search', this.value)" placeholder="Search dresses, blazers, brands..." class="px-4 py-2.5 rounded-xl border border-gray-200 text-sm w-60 focus:outline-none focus:border-brandPink" />
+              <select onchange="updateFilter('sort', this.value)" class="px-4 py-2.5 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:border-brandPink">
+                <option value="featured" ${f.sort === 'featured' ? 'selected' : ''}>Sort: Featured</option>
+                <option value="price-asc" ${f.sort === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+                <option value="price-desc" ${f.sort === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+                <option value="rating" ${f.sort === 'rating' ? 'selected' : ''}>Top Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Filters Sidebar -->
+            <aside class="lg:col-span-1 space-y-6 bg-gray-50/70 p-5 rounded-2xl border border-gray-100 h-fit">
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold">Filters</h3>
+                <button onclick="resetFilters()" class="text-xs font-semibold text-brandPink hover:underline">Reset All</button>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Category</label>
+                <div class="flex flex-wrap gap-2">
+                  ${['All', 'Men', 'Women', 'Kids'].map(c => `
+                    <button onclick="updateFilter('category', '${c}')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition ${f.category === c ? 'bg-brandPink text-white' : 'bg-white border border-gray-200 text-gray-700 hover:border-brandPink'}">${c}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Subcategory</label>
+                <select onchange="updateFilter('subcategory', this.value)" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+                  ${[...new Set(subcats)].map(sc => `<option value="${sc}" ${f.subcategory === sc ? 'selected' : ''}>${sc}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Brand</label>
+                <select onchange="updateFilter('brand', this.value)" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+                  ${brands.map(b => `<option value="${b}" ${f.brand === b ? 'selected' : ''}>${b}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Size</label>
+                <div class="flex flex-wrap gap-1.5">
+                  ${allSizes.map(s => `
+                    <button onclick="updateFilter('size', '${s}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${f.size === s ? 'bg-brandDark text-white' : 'bg-white border border-gray-200 text-gray-600 hover:border-brandDark'}">${s}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Color</label>
+                <select onchange="updateFilter('color', this.value)" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+                  ${['All', 'Pink', 'Black', 'White', 'Gold', 'Navy', 'Blue'].map(col => `<option value="${col}" ${f.color === col ? 'selected' : ''}>${col}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
+                  <span>Max Price</span>
+                  <span class="text-brandPink">${fmt(f.maxPrice)}</span>
+                </div>
+                <input type="range" min="1000" max="12000" step="500" value="${f.maxPrice}" oninput="updateFilter('maxPrice', Number(this.value))" class="w-full accent-brandPink" />
+              </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <div class="lg:col-span-3">
+              ${list.length === 0 ? `
+                <div class="text-center py-20 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+                  <p class="font-serif text-xl text-brandDark">No matching pieces found</p>
+                  <p class="text-sm text-gray-500 mt-1">Try broadening your filters or resetting your search.</p>
+                  <button onclick="resetFilters()" class="mt-4 px-6 py-2.5 rounded-full bg-brandPink text-white text-sm font-semibold">Reset Filters</button>
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                  ${list.map(productCardHTML).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateFilter(key, val) {
+      state.filters[key] = val;
+      if (key === 'category') state.filters.subcategory = 'All';
+      saveState();
+      render();
+    }
+
+    function resetFilters() {
+      state.filters = { category: 'All', subcategory: 'All', size: 'All', color: 'All', brand: 'All', maxPrice: 12000, search: '', sort: 'featured' };
+      saveState();
+      render();
+    }
+
+    function renderProductDetail() {
+      const p = PRODUCTS.find(x => x.id === state.selectedProductId) || PRODUCTS[0];
+      if (!detailSelection.size || !p.sizes.includes(detailSelection.size)) detailSelection.size = p.sizes[0];
+      if (!detailSelection.color || !p.colors.includes(detailSelection.color)) detailSelection.color = p.colors[0];
+      const isWished = state.wishlist.includes(p.id);
+      const related = PRODUCTS.filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+          <button onclick="navigate('shop')" class="text-sm text-gray-500 hover:text-brandPink mb-6 inline-flex items-center gap-1">← Back to Shop</button>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <!-- Images -->
+            <div class="space-y-4">
+              <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-gray-100 shadow-lg">
+                <img src="${p.gallery[detailSelection.imgIdx] || p.image}" alt="${p.name}" class="w-full h-full object-cover" />
+              </div>
+              ${p.gallery.length > 1 ? `
+                <div class="flex gap-3">
+                  ${p.gallery.map((img, idx) => `
+                    <button onclick="detailSelection.imgIdx=${idx}; render();" class="w-20 h-24 rounded-xl overflow-hidden border-2 ${detailSelection.imgIdx === idx ? 'border-brandPink' : 'border-transparent'}">
+                      <img src="${img}" class="w-full h-full object-cover" />
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Info -->
+            <div class="space-y-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-brandGold">${p.brand} · ${p.category} / ${p.subcategory}</span>
+                <h1 class="font-serif text-3xl sm:text-4xl font-bold text-brandDark mt-2">${p.name}</h1>
+                <div class="flex items-center gap-3 mt-2 text-sm">
+                  <span class="text-amber-500 font-semibold">★ ${p.rating}</span>
+                  <span class="text-gray-400">(${p.reviews} verified reviews)</span>
+                </div>
+              </div>
+
+              <div class="flex items-baseline gap-3">
+                <span class="text-3xl font-bold text-brandDark">${fmt(p.price)}</span>
+                <span class="text-lg text-gray-400 line-through">${fmt(p.originalPrice)}</span>
+                <span class="px-2.5 py-1 rounded-full bg-pink-50 text-brandPink text-xs font-bold">
+                  Save ${fmt(p.originalPrice - p.price)}
+                </span>
+              </div>
+
+              <p class="text-gray-600 leading-relaxed">${p.description}</p>
+
+              <!-- Color Selector -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Color: <span class="text-brandDark">${detailSelection.color}</span></label>
+                <div class="flex flex-wrap gap-2">
+                  ${p.colors.map(c => `
+                    <button onclick="detailSelection.color='${c}'; render();" class="px-4 py-2 rounded-xl text-xs font-semibold border transition ${detailSelection.color === c ? 'border-brandPink bg-pink-50 text-brandPink' : 'border-gray-200 text-gray-700 hover:border-brandDark'}">${c}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Size Selector -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Size: <span class="text-brandDark">${detailSelection.size}</span></label>
+                <div class="flex flex-wrap gap-2">
+                  ${p.sizes.map(s => `
+                    <button onclick="detailSelection.size='${s}'; render();" class="min-w-[48px] px-3.5 py-2.5 rounded-xl text-xs font-bold border transition ${detailSelection.size === s ? 'bg-brandDark text-white border-brandDark' : 'border-gray-200 text-gray-700 hover:border-brandPink'}">${s}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button onclick="addToCart(${p.id}, '${detailSelection.size}', '${detailSelection.color}')" class="flex-1 py-4 rounded-full bg-brandPink hover:bg-brandPinkDark text-white font-semibold text-sm shadow-lg shadow-pink-500/25 transition">
+                  Add to Shopping Bag
+                </button>
+                <button onclick="toggleWishlist(${p.id})" class="px-6 py-4 rounded-full border-2 ${isWished ? 'border-brandPink text-brandPink bg-pink-50' : 'border-gray-200 text-brandDark hover:border-brandPink'} font-semibold text-sm transition">
+                  ${isWished ? '♥ Wishlisted' : '♡ Save to Wishlist'}
+                </button>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 pt-4 border-t border-gray-100 text-center text-xs text-gray-500">
+                <div class="p-3 rounded-xl bg-gray-50"><strong class="block text-brandDark">Free Delivery</strong>Orders ₹2,999+</div>
+                <div class="p-3 rounded-xl bg-gray-50"><strong class="block text-brandDark">14-Day Returns</strong>Hassle-free</div>
+                <div class="p-3 rounded-xl bg-gray-50"><strong class="block text-brandDark">100% Authentic</strong>Quality assured</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Products -->
+          <div class="mt-20">
+            <h2 class="font-serif text-2xl font-bold text-brandDark mb-6">You May Also Like</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${related.map(productCardHTML).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCart() {
+      const totals = getCartTotals();
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-brandDark mb-8">Shopping Bag</h1>
+          ${state.cart.length === 0 ? `
+            <div class="text-center py-20 bg-gray-50 rounded-3xl border border-gray-100">
+              <p class="font-serif text-2xl text-brandDark">Your shopping bag is empty</p>
+              <p class="text-sm text-gray-500 mt-2">Explore our latest luxury arrivals for Men, Women, and Kids.</p>
+              <button onclick="openCategory('All')" class="mt-6 px-8 py-3.5 rounded-full bg-brandPink text-white font-semibold text-sm">Start Shopping</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              <div class="lg:col-span-2 space-y-4">
+                ${state.cart.map((item, idx) => `
+                  <div class="flex flex-col sm:flex-row gap-4 p-4 rounded-2xl border border-gray-100 bg-white shadow-sm items-center">
+                    <img src="${item.image}" alt="${item.name}" class="w-24 h-28 object-cover rounded-xl cursor-pointer" onclick="openProduct(${item.id})" />
+                    <div class="flex-1 text-center sm:text-left">
+                      <span class="text-[11px] uppercase tracking-wider font-semibold text-brandGold">${item.brand}</span>
+                      <h3 class="font-semibold text-brandDark">${item.name}</h3>
+                      <p class="text-xs text-gray-500 mt-1">Size: <strong>${item.size}</strong> · Color: <strong>${item.color}</strong></p>
+                      <p class="font-bold text-brandPink mt-2">${fmt(item.price)}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden">
+                        <button onclick="updateQty(${idx}, -1)" class="px-3 py-1.5 hover:bg-gray-100 font-bold">−</button>
+                        <span class="px-3 py-1.5 text-sm font-semibold">${item.qty}</span>
+                        <button onclick="updateQty(${idx}, 1)" class="px-3 py-1.5 hover:bg-gray-100 font-bold">+</button>
+                      </div>
+                      <button onclick="removeCartItem(${idx})" class="text-xs text-gray-400 hover:text-red-500 px-2">Remove</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 h-fit space-y-4">
+                <h3 class="font-serif text-xl font-bold">Order Summary</h3>
+                <div class="space-y-2.5 text-sm border-b border-gray-200 pb-4">
+                  <div class="flex justify-between"><span class="text-gray-600">Subtotal</span><span class="font-semibold">${fmt(totals.subtotal)}</span></div>
+                  ${totals.discount > 0 ? `<div class="flex justify-between text-green-600"><span>Coupon (${state.appliedCoupon})</span><span>−${fmt(totals.discount)}</span></div>` : ''}
+                  <div class="flex justify-between"><span class="text-gray-600">Shipping</span><span class="font-semibold">${totals.shipping === 0 ? 'FREE' : fmt(totals.shipping)}</span></div>
+                  <div class="flex justify-between"><span class="text-gray-600">Estimated GST (5%)</span><span class="font-semibold">${fmt(totals.tax)}</span></div>
+                </div>
+                <div class="flex justify-between text-lg font-bold text-brandDark">
+                  <span>Total</span><span>${fmt(totals.total)}</span>
+                </div>
+                <button onclick="navigate('checkout')" class="w-full py-3.5 rounded-full bg-brandPink hover:bg-brandPinkDark text-white font-semibold text-sm shadow-lg transition">
+                  Proceed to Checkout →
+                </button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderCheckout() {
+      const totals = getCartTotals();
+      const defaultName = state.user?.name || '';
+      const defaultEmail = state.user?.email || '';
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-brandDark mb-8">Secure Checkout</h1>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <form onsubmit="placeOrder(event)" class="lg:col-span-2 space-y-6 bg-white p-6 sm:p-8 rounded-2xl border border-gray-100 shadow-sm">
+              <div>
+                <h3 class="font-serif text-xl font-bold mb-4">1. Shipping Address</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input id="chk-name" required value="${defaultName}" placeholder="Full Name" class="px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brandPink" />
+                  <input id="chk-email" type="email" required value="${defaultEmail}" placeholder="Email Address" class="px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brandPink" />
+                  <input id="chk-phone" required placeholder="Phone Number (+91)" class="px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brandPink" />
+                  <input id="chk-city" required placeholder="City & PIN Code" class="px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brandPink" />
+                  <input id="chk-address" required placeholder="Street Address, Apartment / Landmark" class="sm:col-span-2 px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brandPink" />
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100">
+                <h3 class="font-serif text-xl font-bold mb-4">2. Payment Method</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label class="flex items-center gap-2.5 p-3.5 rounded-xl border border-gray-200 cursor-pointer hover:border-brandPink">
+                    <input type="radio" name="paymentMethod" value="Credit / Debit Card" checked class="accent-brandPink" />
+                    <span class="text-sm font-medium">Card</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 p-3.5 rounded-xl border border-gray-200 cursor-pointer hover:border-brandPink">
+                    <input type="radio" name="paymentMethod" value="UPI / Instant Pay" class="accent-brandPink" />
+                    <span class="text-sm font-medium">UPI / GPay</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 p-3.5 rounded-xl border border-gray-200 cursor-pointer hover:border-brandPink">
+                    <input type="radio" name="paymentMethod" value="Cash on Delivery" class="accent-brandPink" />
+                    <span class="text-sm font-medium">Cash on Delivery</span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-full bg-brandDark hover:bg-brandPink text-white font-semibold text-sm shadow-lg transition">
+                Place Order · ${fmt(totals.total)}
+              </button>
+            </form>
+
+            <!-- Summary + Coupon -->
+            <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 h-fit space-y-5">
+              <h3 class="font-serif text-xl font-bold">Order Summary</h3>
+              <div class="space-y-3 max-h-60 overflow-y-auto pr-1">
+                ${state.cart.map(i => `
+                  <div class="flex justify-between text-sm">
+                    <span class="text-gray-700">${i.name} <span class="text-xs text-gray-400">(${i.size} × ${i.qty})</span></span>
+                    <span class="font-semibold">${fmt(i.price * i.qty)}</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="pt-4 border-t border-gray-200">
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Coupon Code</label>
+                <div class="flex gap-2">
+                  <input id="coupon-input" type="text" placeholder="Try STYLE20 or GOLD10" class="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm uppercase" />
+                  <button type="button" onclick="applyCouponCode()" class="px-4 py-2 rounded-xl bg-brandDark text-brandGold text-xs font-bold hover:bg-brandPink hover:text-white transition">Apply</button>
+                </div>
+                ${state.appliedCoupon ? `
+                  <div class="mt-2 flex items-center justify-between text-xs text-green-700 bg-green-50 px-3 py-1.5 rounded-lg">
+                    <span>✓ ${state.appliedCoupon} applied</span>
+                    <button onclick="removeCoupon()" class="underline">Remove</button>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="space-y-2 text-sm pt-4 border-t border-gray-200">
+                <div class="flex justify-between"><span>Subtotal</span><span>${fmt(totals.subtotal)}</span></div>
+                ${totals.discount > 0 ? `<div class="flex justify-between text-green-600"><span>Discount</span><span>−${fmt(totals.discount)}</span></div>` : ''}
+                <div class="flex justify-between"><span>Shipping</span><span>${totals.shipping === 0 ? 'FREE' : fmt(totals.shipping)}</span></div>
+                <div class="flex justify-between"><span>GST (5%)</span><span>${fmt(totals.tax)}</span></div>
+                <div class="flex justify-between text-lg font-bold text-brandDark pt-2 border-t border-gray-200"><span>Total</span><span>${fmt(totals.total)}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAccount() {
+      if (!state.user) {
+        return `
+          <div class="max-w-xl mx-auto px-4 py-20 text-center fade-in">
+            <span class="text-xs font-bold uppercase tracking-widest text-brandGold">Member Portal</span>
+            <h1 class="font-serif text-3xl font-bold text-brandDark mt-2">Sign in to Your StyleHub Account</h1>
+            <p class="text-sm text-gray-500 mt-2 mb-6">Access order history, saved addresses, personalized size preferences, and your curated wishlist.</p>
+            <div class="flex justify-center gap-3">
+              <button onclick="openAuthModal('login')" class="px-7 py-3 rounded-full bg-brandPink text-white font-semibold text-sm">Sign In / Register</button>
+              <button onclick="demoLogin()" class="px-7 py-3 rounded-full bg-brandDark text-brandGold font-semibold text-sm">⚡ Demo Login</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const tab = state.accountTab;
+      const wishedProducts = PRODUCTS.filter(p => state.wishlist.includes(p.id));
+      const tabBtn = (id, label) => `
+        <button onclick="navigate('account', '${id}')" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition ${tab === id ? 'bg-brandPink text-white shadow' : 'text-gray-600 hover:bg-gray-100'}">${label}</button>
+      `;
+
+      let content = '';
+      if (tab === 'profile') {
+        content = `
+          <div class="space-y-4">
+            <h2 class="font-serif text-2xl font-bold">My Profile</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gray-50 p-6 rounded-2xl border border-gray-100">
+              <div><span class="text-xs text-gray-400 uppercase">Full Name</span><p class="font-semibold text-brandDark">${state.user.name}</p></div>
+              <div><span class="text-xs text-gray-400 uppercase">Email</span><p class="font-semibold text-brandDark">${state.user.email}</p></div>
+              <div><span class="text-xs text-gray-400 uppercase">Membership Tier</span><p class="font-semibold text-brandGold">${state.user.tier}</p></div>
+              <div><span class="text-xs text-gray-400 uppercase">Member Since</span><p class="font-semibold text-brandDark">${state.user.memberSince}</p></div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'orders') {
+        content = `
+          <div class="space-y-4">
+            <h2 class="font-serif text-2xl font-bold">Order History (${state.orders.length})</h2>
+            ${state.orders.map(o => `
+              <div class="p-5 rounded-2xl border border-gray-100 bg-white shadow-sm space-y-3">
+                <div class="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-gray-100">
+                  <div>
+                    <span class="font-bold text-brandDark">${o.id}</span>
+                    <span class="text-xs text-gray-400 ml-2">${o.date}</span>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-green-50 text-green-700 text-xs font-semibold">${o.status}</span>
+                </div>
+                <div class="space-y-1 text-sm">
+                  ${o.items.map(it => `<div class="flex justify-between"><span>${it.name} (${it.size}, ${it.color}) × ${it.qty}</span><span class="font-semibold">${fmt(it.price * it.qty)}</span></div>`).join('')}
+                </div>
+                <div class="flex justify-between text-xs text-gray-500 pt-2 border-t border-gray-100">
+                  <span>Paid via ${o.payment}</span>
+                  <span class="text-sm font-bold text-brandDark">Total: ${fmt(o.total)}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (tab === 'addresses') {
+        content = `
+          <div class="space-y-6">
+            <h2 class="font-serif text-2xl font-bold">Saved Addresses</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${state.addresses.map(a => `
+                <div class="p-5 rounded-2xl border border-gray-100 bg-gray-50">
+                  <span class="px-2.5 py-0.5 rounded-full bg-brandDark text-brandGold text-[10px] font-bold uppercase">${a.label}</span>
+                  <p class="font-semibold text-brandDark mt-2">${a.name}</p>
+                  <p class="text-sm text-gray-600">${a.line}</p>
+                  <p class="text-sm text-gray-600">${a.city}</p>
+                  <p class="text-xs text-gray-500 mt-1">${a.phone}</p>
+                </div>
+              `).join('')}
+            </div>
+            <form onsubmit="addNewAddress(event)" class="p-5 rounded-2xl border border-gray-200 space-y-3">
+              <h4 class="font-semibold text-sm">Add New Address</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="addr-label" required placeholder="Label (Home / Office)" class="px-3.5 py-2 rounded-xl border text-sm" />
+                <input id="addr-name" required placeholder="Recipient Name" class="px-3.5 py-2 rounded-xl border text-sm" />
+                <input id="addr-line" required placeholder="Street Address" class="px-3.5 py-2 rounded-xl border text-sm" />
+                <input id="addr-city" required placeholder="City & PIN" class="px-3.5 py-2 rounded-xl border text-sm" />
+                <input id="addr-phone" required placeholder="Phone Number" class="px-3.5 py-2 rounded-xl border text-sm sm:col-span-2" />
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-brandDark text-white text-xs font-semibold hover:bg-brandPink transition">Save Address</button>
+            </form>
+          </div>
+        `;
+      } else if (tab === 'wishlist') {
+        content = `
+          <div class="space-y-4">
+            <h2 class="font-serif text-2xl font-bold">My Wishlist (${wishedProducts.length})</h2>
+            ${wishedProducts.length === 0 ? `<p class="text-sm text-gray-500">No items saved yet.</p>` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${wishedProducts.map(productCardHTML).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      } else if (tab === 'sizes') {
+        content = `
+          <form onsubmit="saveSizePreferences(event)" class="space-y-5 max-w-lg">
+            <h2 class="font-serif text-2xl font-bold">Size Preferences</h2>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-500 mb-1">Tops & Dresses</label>
+                <select id="pref-tops" class="w-full px-3 py-2.5 rounded-xl border text-sm">${['XS','S','M','L','XL','XXL'].map(s => `<option ${state.sizePrefs.tops===s?'selected':''}>${s}</option>`).join('')}</select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-500 mb-1">Bottoms / Waist</label>
+                <select id="pref-bottoms" class="w-full px-3 py-2.5 rounded-xl border text-sm">${['26','28','30','32','34','36'].map(s => `<option ${state.sizePrefs.bottoms===s?'selected':''}>${s}</option>`).join('')}</select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-500 mb-1">Footwear</label>
+                <select id="pref-footwear" class="w-full px-3 py-2.5 rounded-xl border text-sm">${['UK 5','UK 6','UK 7','UK 8','UK 9','UK 10'].map(s => `<option ${state.sizePrefs.footwear===s?'selected':''}>${s}</option>`).join('')}</select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-500 mb-1">Preferred Fit</label>
+                <select id="pref-fit" class="w-full px-3 py-2.5 rounded-xl border text-sm">${['Tailored Slim','Regular Classic','Relaxed Oversized'].map(s => `<option ${state.sizePrefs.fit===s?'selected':''}>${s}</option>`).join('')}</select>
+              </div>
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-full bg-brandPink text-white text-sm font-semibold">Save Preferences</button>
+          </form>
+        `;
+      }
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <aside class="space-y-2 bg-gray-50 p-5 rounded-2xl border border-gray-100 h-fit">
+              <div class="pb-4 mb-2 border-b border-gray-200">
+                <p class="font-serif font-bold text-lg text-brandDark">${state.user.name}</p>
+                <p class="text-xs text-brandGold font-semibold">${state.user.tier}</p>
+              </div>
+              ${tabBtn('profile', '👤 Profile')}
+              ${tabBtn('orders', '📦 Order History')}
+              ${tabBtn('addresses', '📍 Saved Addresses')}
+              ${tabBtn('wishlist', '♥ Wishlist')}
+              ${tabBtn('sizes', '📏 Size Preferences')}
+              <button onclick="logoutUser()" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-red-500 hover:bg-red-50 transition mt-2">Sign Out</button>
+            </aside>
+            <div class="lg:col-span-3">${content}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAbout() {
+      return `
+        <div class="fade-in">
+          <section class="dark-gradient text-white py-20 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+              <span class="text-xs font-bold uppercase tracking-[0.25em] text-brandGold">Our Heritage</span>
+              <h1 class="font-serif text-4xl sm:text-5xl font-bold mt-3">Redefining Accessible Luxury Since 2021</h1>
+              <p class="text-gray-300 mt-5 text-base sm:text-lg leading-relaxed">
+                Born in Chennai with a global runway vision, StyleHub unites master Indian artisans and contemporary European tailoring to craft wardrobe icons for men, women, and children.
+              </p>
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+            <div>
+              <h2 class="font-serif text-3xl font-bold text-center mb-10">Creative Directors & Designers</h2>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                ${[
+                  { name: 'Meera Krishnan', role: 'Creative Director · Womenswear', img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80' },
+                  { name: 'Rohan Malhotra', role: 'Head of Tailoring · Menswear', img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80' },
+                  { name: 'Elena Rossi', role: 'Sustainability & Kids Lead', img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80' }
+                ].map(d => `
+                  <div class="text-center bg-white rounded-3xl p-6 border border-gray-100 shadow-sm">
+                    <img src="${d.img}" alt="${d.name}" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 border-4 border-brandGold/40" />
+                    <h3 class="font-serif text-xl font-bold text-brandDark">${d.name}</h3>
+                    <p class="text-xs text-brandPink font-semibold uppercase tracking-wider mt-1">${d.role}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-pink-50/60 rounded-3xl p-8 sm:p-12 border border-pink-100">
+              <div class="max-w-3xl mx-auto text-center">
+                <span class="text-xs font-bold uppercase tracking-widest text-brandPink">Conscious Couture</span>
+                <h2 class="font-serif text-3xl font-bold text-brandDark mt-2">Our Sustainability Pledge</h2>
+                <p class="text-gray-600 mt-3 text-sm sm:text-base">
+                  Over 82% of our fabrics are sourced from GOTS-certified organic cotton, low-impact mulberry silk, and recycled ateliers. Every garment is shipped in 100% plastic-free, compostable luxury packaging.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderContact() {
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 fade-in">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-brandGold">Concierge & Boutiques</span>
+            <h1 class="font-serif text-4xl font-bold text-brandDark mt-2">Contact StyleHub</h1>
+            <p class="text-gray-500 mt-2 text-sm">Visit our flagship boutiques or reach our personal styling concierge.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div class="space-y-5">
+              <h2 class="font-serif text-2xl font-bold">Flagship Store Locator</h2>
+              ${[
+                { city: 'Chennai Flagship', addr: '42 Khader Nawaz Khan Rd, Nungambakkam, Chennai 600006', hours: 'Mon–Sun: 10:30 AM – 9:30 PM', phone: '+91 44 2833 4900' },
+                { city: 'Mumbai Boutique', addr: 'Level 2, Palladium Mall, Lower Parel, Mumbai 400013', hours: 'Mon–Sun: 11:00 AM – 10:00 PM', phone: '+91 22 4090 7721' },
+                { city: 'Bengaluru Atelier', addr: '100 Feet Road, Indiranagar, Bengaluru 560038', hours: 'Mon–Sun: 10:30 AM – 9:30 PM', phone: '+91 80 4123 8810' }
+              ].map(s => `
+                <div class="p-5 rounded-2xl border border-gray-100 bg-gray-50">
+                  <h3 class="font-serif text-lg font-bold text-brandDark">${s.city}</h3>
+                  <p class="text-sm text-gray-600 mt-1">📍 ${s.addr}</p>
+                  <p class="text-xs text-gray-500 mt-1">🕒 ${s.hours} · 📞 ${s.phone}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <form onsubmit="submitContactForm(event)" class="bg-white p-8 rounded-3xl border border-gray-100 shadow-lg space-y-4">
+              <h2 class="font-serif text-2xl font-bold">Send Us a Message</h2>
+              <input required placeholder="Your Full Name" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brandPink" />
+              <input type="email" required placeholder="Email Address" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brandPink" />
+              <select class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white">
+                <option>Order & Delivery Inquiry</option>
+                <option>Personal Styling Appointment</option>
+                <option>Returns & Exchanges</option>
+                <option>Corporate / Press</option>
+              </select>
+              <textarea required rows="4" placeholder="How can our team assist you?" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brandPink"></textarea>
+              <button type="submit" class="w-full py-3.5 rounded-full bg-brandPink hover:bg-brandPinkDark text-white font-semibold text-sm shadow-md transition">Send Message</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 8. MAIN RENDER LOOP
+    // =========================================================
+    function render() {
+      const root = document.getElementById('app-root');
+      if (state.view === 'home') root.innerHTML = renderHome();
+      else if (state.view === 'shop') root.innerHTML = renderShop();
+      else if (state.view === 'product') root.innerHTML = renderProductDetail();
+      else if (state.view === 'cart') root.innerHTML = renderCart();
+      else if (state.view === 'checkout') root.innerHTML = renderCheckout();
+      else if (state.view === 'account') root.innerHTML = renderAccount();
+      else if (state.view === 'about') root.innerHTML = renderAbout();
+      else if (state.view === 'contact') root.innerHTML = renderContact();
+      updateHeaderBadges();
+    }
+
+    // Initialize App
+    render();
+  </script>
+</body>
+</html>
